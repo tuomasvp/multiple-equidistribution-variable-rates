@@ -1,0 +1,1218 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Multiple Equidistribution at Variable Rates for Stationary Similarities and Single Toral Rays},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+\newcommand{\ZP}{\mathbb Z[1/p]}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Bdim}{\overline{\dim}_{\rm B}}
+\newcommand{\sL}{\mathrm{SL}_2}
+\newcommand{\sU}{\mathrm{U}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\mb}{m_X}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\ssig}{\mathsf S}
+\newcommand{\nnorm}[1]{\left\|#1\right\|}
+\newcommand{\ds}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\hg}[1]{\max(1,|#1|)}
+\newcommand{\al}{\boldsymbol\alpha}
+\newcommand{\ttt}{\boldsymbol\theta}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\rd}[2]{\operatorname{dist}(#1,#2\Z)}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sm}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ha}{m_X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\Xb}{\overline X}
+\newcommand{\om}{\omega}
+
+\title[Multiple Equidistribution at Variable Rates]{Multiple Equidistribution at Variable Rates for Stationary Similarities and Single Toral Rays}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{37A17, 11J13, 22E40, 37A35}
+\keywords{Multiple equidistribution, homogeneous dynamics, hyperbolic toral automorphisms, stationary similarities, Gowers uniformity, Chabauty topology}
+
+\begin{document}
+
+\begin{abstract}
+We prove a relative rigidity theorem for two-block diagonal actions on $\SL_d(\R)/\SL_d(\Z)$ with variable time steps and an auxiliary system of unrestricted entropy, using an endpoint code recording the endpoint lattice and total elapsed time. As our main application, we establish almost-sure joint product Haar statistics $m_X^{\otimes r}$ across menus of $\exp(o(N))$ observation schedules at arbitrarily slowly separating times (with bounded local multiplicity and linear horizon) for both (i) expanding block similarities driven by arbitrary two-sided stationary ergodic finite-alphabet processes satisfying a conditional affine-span hypothesis (even with unequal contractions, overlaps, rotations, and predictable delayed weights), and (ii) single diagonal rays $a_t u(-v\gamma^h)\Gamma$ of arbitrary positive-entropy ergodic measures for a hyperbolic toral automorphism $\gamma\in\SL_2(\Z)$ uniformly over $|h|\le CN$. Consequences include vanishing interval Gowers uniformity norms of every order $k\ge1$ along orbits and a quantitative information bound $I(\omega_1;g\mid p,y)\le b_0\rho$ governing finite auxiliary observations, extending relative rigidity to all compact isometric auxiliary actions.
+\end{abstract}
+
+\maketitle
+
+\section{Two sources of lattice trajectories}
+Fix $n,m\ge1$, $d=n+m$, $E=\R^{m\times n}$, $q=mn$.
+Write $X=G/\Gamma$, $G=\SL_d(\R)$, $\Gamma=\SL_d(\Z)$,
+with Haar probability $m_X$. Let
+\[
+ u(x)=\sm{I_n}{0}{x}{I_m},\qquad
+ a_s=\diag(e^{-ms/d}I_n,e^{ns/d}I_m).
+\]
+Thus $a_s u(x)a_{-s}=u(e^s x)$. Write $\cK=S(O(n)\times O(m))$
+and $O_k$ for its orthogonal action on $E$ by conjugation.
+Throughout, the starting point is fixed before sampling.
+All limits of probabilities are weak.
+
+\paragraph{Stationary similarities.}
+Let $(\Omega,\PP,T)$ be a two-sided stationary ergodic
+finite-alphabet shift. Write $p=(\omega_j)_{j\le0}$, $i=\omega_1$.
+For each letter choose $s_i\in[s_-,s_+]$ with $s_->0$,
+$k_i\in\cK$, $c_i\in E$. Define
+\[
+ A_i=a_{s_i}k_i,\quad
+ \phi_i(x)=c_i+e^{-s_i}O_{k_i}^{-1}x,\qquad
+ x(\omega)=\lim_{j\to\infty}\phi_{\omega_1}\cdots
+                            \phi_{\omega_j}(0).
+\]
+Assume almost surely
+\begin{equation}\label{span}
+                    \operatorname{aff}\supp\law(x\mid p)=E .
+\end{equation}
+For each fixed $z_0\in X$ take the trajectory
+$L(t)=a_t u(x(\omega))z_0$. Write
+$S_j=\sum_{l=1}^j s_{\omega_l}$, $S_0=0$,
+$\tau(v)=\min\{j\ge0:S_j\ge v\}$ and
+$\Fil_j=\sigma(\omega_l:l\le j)$.
+
+\paragraph{A toral ray.}
+Here $n=2,m=1$. Fix hyperbolic $\gamma\in\SL_2(\Z)$
+and an ergodic probability $\lambda$ invariant under right
+multiplication by $\gamma$ on the row torus $\R^2/\Z^2$,
+of positive entropy. Draw $v$ with law $\lambda$ and take
+\[
+                 L(t)=a_t u(-v\gamma^h)\Gamma.
+\]
+We allow one common integer $|h|\le CN$ per schedule,
+uniformly. Time $t$ corresponds to $2t/3$ in the convention
+$\diag(e^{-s/2},e^{-s/2},e^s)$ of~\cite{PerRays}.
+
+\paragraph{Observation schedules.}
+Fix $r,C,M$ with $r,M$ positive integers and $C>0$. At each
+$N$ prescribe a finite nonempty menu of $\exp(o(N))$ schedules,
+including any rules for computing weights. Each has $N$ rows of
+$r$ deterministic times $t_{li}\in[0,CN]$. In each column
+any unit interval contains at most $M$ entries.
+
+Assume for each fixed $D$ that uniformly in the menu
+\[
+ \#\{l:\min_{i\ne j}|t_{li}-t_{lj}|\le D\}=o(N)
+\]
+with empty minimum infinite. Allow prescribed deterministic
+weights $|w_l|\le1$. In the similarity case these can more
+generally be rules measurable through
+$\Fil_{\tau(\min_i t_{li}-D_l)}$, the stopped past for
+deterministic delays $D_l\ge0$ with
+$\#\{l:D_l\le D\}=o(N)$ uniformly for every fixed $D$.
+
+\begin{theorem}\label{main}
+In either model, on a common conull set for the prescribed
+menus, for each $F_1,\ldots,F_r\in C_c(X)$ uniformly over schedules,
+\[
+ \frac1N\sum_{l=1}^N w_l\left(
+ \prod_{i=1}^r F_i(L(t_{li}))-\prod_{i=1}^r m_X(F_i)
+                             \right)\longrightarrow0 .
+\]
+For unit weights the joint empirical measures tend to
+$m_X^{\otimes r}$.
+\end{theorem}
+
+For example, the observations at $l,2l,\ldots,rl$ have product
+statistics. So do those at $l$ and $l+b_N$ whenever
+$0\le b_N\le CN$ tends to infinity, using horizon $(1+C)N$. Even integer lags chosen
+after observing the point are permitted in this example, as
+explained at the end. Bounded lags cannot be included generally
+since the pair at fixed lag lies on a graph. No estimate for a
+specific rare starting point or arbitrary zero-density subsequences
+is intended.
+
+The relative result below is the main new argument. We present a self-contained reduction to finite return records and pairs on contracting leaves, detailing exactly how the auxiliary data enter (see also~\cite{PerProbes} for an alternative fixed-marginal finite-probe proof of the limiting translation step in Section~8).
+
+
+\section{An auxiliary system of unrestricted entropy}
+Let $Y$ be compact metrizable. Give each letter a homeomorphism
+$R_i$ of $Y$, assuming there are only $\exp(o(N))$ distinct
+compositions of length $N$. An example is $R_i=R_{s_i}$ from
+any continuous flow. Its compositions are determined by the
+letter counts. Write $U=u(E)$ and $V$ for the opposite shears
+$v(w)=\sm{I_n}{w}{0}{I_m}$.
+
+Keep the shift and $A_i$ of Section 1 but allow a general bounded
+$x(\omega)\in E$ of oscillation $\le C e^{-cN}$ on cylinders
+$\omega_0^N$, $c>0$, on a conull set. Suppose $\kappa_p$, the
+law of $x$ given $p$, charges no zero set of a nonzero polynomial
+of degree at most two, almost surely.
+
+\begin{proposition}\label{rigid}
+Let $P$ be an invariant probability on $\Omega\times Y\times X$
+over $\PP$ for the transformation
+\[
+  F(\omega,y,g)=(T\omega,R_i y,A_i g),\qquad i=\omega_1 .
+\]
+If $z=u(-x)g$ satisfies
+\begin{equation}\label{inn}
+       \law_P(\omega\mid p,y,z)=\law_{\PP}(\omega\mid p),
+\end{equation}
+then $P=P_{\omega,y}\otimes m_X$. The source is initially
+assumed ergodic. For the extension to general stationary sources,
+the kernel and nonconcentration conditions suffice together with
+the same bounds.
+\end{proposition}
+
+The result concerns the interior $X$. Section~\ref{escape}
+separately excludes loss of mass. No assumption of independence
+between $y$ and the past is made. Entropies involving exact
+knowledge of $y$ will always be conditional entropies of
+discrete observations.
+
+\section{A finite entropy record}
+
+Equip $X$ with the quotient metric from a right-invariant Riemannian metric
+on $G$, so small left displacements move points uniformly little.
+Given $p,y,z$, draw two independent futures. The corresponding
+lattices $u(x)z,u(x')z$ approach one another under backward
+iteration, as do the sources, and the auxiliary coordinates agree at all negative times. Thus backward Birkhoff averages
+of a countable determining family of compactly supported continuous
+functions agree. The ergodic component is consequently measurable
+given $p,y,z$, by conditional independence of the two draws.
+Restricting to typical components preserves an ergodic source and preserves the conditional future kernel by this
+measurability. For a nonergodic source the component projection
+may change, but its future kernel given the past stays the same
+by conditioning again. The hypotheses thus persist. Assume $P$ ergodic during this proof.
+
+Use the record from~\cite{PerRays}, recalled here. The lattice
+marginal is nonatomic since $x$ given $p,y,z$ is diffuse and point
+stabilizers are discrete. Take a small positive-mass precompact
+chart $K$ with bounded lifts and inverses. At visits record the
+gap $l$ and the right correction $\gamma\in\Gamma$ from the
+previous visit. With $B$ the intervening product, the lifts satisfy
+$G_{\rm now}=B G_{\rm prev}\gamma$. By Kac the gap has finite
+mean at visits, hence finite entropy. The possible corrections
+for gap $l$ number at most $\exp(O_K(1+l))$ by matrix norm
+bounds. Record also membership in disjoint positive-mass
+subcells of $K$ of diameters tending to zero in the lift and
+masses at most $2^{-j}$ for cell $j$, using one label for the
+rest. Such cells exist by nonatomicity. Use a dummy outside $K$.
+Call this finite entropy record $D$.
+
+Two samples with the same full source and future record differ
+at the first common visit by a left upper shear. Indeed their
+relative lift matrix evolves at visits by conjugation by the
+intervening product. The lower block must vanish by boundedness,
+and both diagonal blocks equal identity by common visits to
+arbitrarily small cells, since their distances from identity
+are preserved. Recurrence gives this on a conull set. Transport
+back to time zero to get a $V$ displacement there as well.
+
+
+\section{Why the future leaves uncertainty}
+Suppose $g$ were determined by the source, $y$ and $D_0,D_1,\ldots$.
+Then $D_{-1}$ would also be determined, so for $W_N=\omega_0^N$,
+\[
+                 \HH(D_0^N\mid W_N,y)=o(N).
+\]
+Indeed expand backwards, conditioning at an interior time $i$
+on the source within $l$ steps, the next $l$ records and the
+auxiliary state there, known from $y,W_N$.
+The resulting bound per interior term tends to zero as $l$
+increases by finite entropy and martingale convergence. End terms
+cost at most $2l\HH(D_0)$.
+
+Draw $b=\binom{q+2}{2}$ independent futures given $p,y,z$. With
+$W$ the list of their words $W_N$, subadditivity and \eqref{inn} give
+\[
+ \II(W;p,z\mid y)\le b\,\II(W_N;p)
+ =b(\HH(W_N)-N h_{\PP}(T))=o(N).
+\]
+The joint conditional entropy of their visit records given $W,y$
+is $o(N)$ by the preceding bound. Almost surely the evaluations
+at their $x_r$ span the dual of polynomials of degree at most two.
+Until full rank, a nonzero polynomial in the kernel is almost
+surely detected by the next probe. Thus for block matrices $M$,
+\[
+ M=\sm{A}{B}{C}{D},
+\]
+the map with coordinates $[u(x_r)M u(-x_r)]_{21}=
+C+x_r A-D x_r-x_r Bx_r$ has kernel precisely the scalars.
+Indeed identical vanishing gives $C=0$, then $B=0$ by testing
+rank-one matrices, and $xA=Dx$ forces equal scalars. Its least
+singular value on trace-zero matrices exceeds some $\eta>0$
+outside an event of arbitrarily small probability.
+
+Fix a compact set of $z$ and cover it by finitely many disjoint
+Borel pieces of small lift diameter. Write $Z$ for the selected
+lift, and use a dummy outside the compact set. For fixed
+$\epsilon>0$, except on probability $\epsilon+o(1)$ we can
+require the singular value bound, a first
+visit to $K$ within a fixed time $L$ and a last visit by time
+$N$ at some $j\ge N/2$ for every probe. This follows by
+ergodicity and finiteness of $b$. Inside the compact set also
+encode each first visit correction taking the propagated lift
+$u(x_r)Z$ to the chosen lift at that visit. There are finitely
+many choices by compactness and the bound $L$.
+
+Consider two successful samples with the same piece, words,
+records and corrections. Put $M=Z'Z^{-1}$. In the ratio of
+their last lifts all right corrections cancel. Boundedness at the
+last visit and expansion of the lower block imply
+\[
+ \|[u(x'_r) M u(-x_r)]_{21}\|\ll_K e^{-s_-N/2}.
+\]
+Replacing $x'_r$ by $x_r$ costs $O(e^{-cN})$. Set
+$\alpha=\min(c,s_-/2)$. The trace-zero part of $M$ is
+$O_\eta(e^{-\alpha N})$. Since $M$ is near $I$ and has
+determinant one, $M-I$ satisfies the same estimate.
+
+Let $Q_N$ record the piece and a grid cell of $Z$ of mesh
+$e^{-\alpha N}$, encoding the outside flag separately and using a dummy there.
+Only failures inside are charged. Given the above
+code and success, only boundedly many cells remain. The chain
+rule, including one success flag, gives
+\[
+ \HH(Q_N\mid y)\le\II(W;p,z\mid y)+o(N)+O_{\epsilon}(1)
+                  +(\epsilon+o(1))\log|\mathrm{range}(Q_N)|.
+\]
+The last logarithm is $O(N)$ for the fixed compact set.
+Letting $\epsilon$ decrease gives $\HH(Q_N\mid y)=o(N)$.
+
+
+\section{An endpoint code for variable time steps}
+Let $g_j,y_j,p_j,z_j$ denote the coordinates and corrected lattice
+at time $j$, and $a_{S_j}K_j=A_{\omega_j}\cdots A_{\omega_1}$.
+We show that the small grid entropy just proved forces the
+conclusion already. This argument avoids passing to a flow with
+an unknown initial time.
+
+Set $L=\lceil 2s_+N/\alpha\rceil$. Use a code $C_N$ containing
+\begin{itemize}
+\item the grid $Q_L$ evaluated at $z_N$ for a fixed compact set,
+\item the composed auxiliary map, the exact sum $S_N$ and
+a $1/N$ approximation to $K_N$ in $\cK$.
+\end{itemize}
+The last line costs $o(N)$ bits by the composition hypothesis,
+polynomially many letter counts and compact matrix nets.
+Together with $y$ it specifies $y_N$. Thus
+\[
+ \HH(C_N\mid y)\le o(N)+\HH(Q_L(z_N)\mid y_N)=o(N)
+\]
+by stationarity. No entropy estimate on the auxiliary system
+itself is involved.
+
+Given this code and the prefix through $j$, use
+\[
+       g_j=K_j K_N^{-1}a_{S_j-S_N}u(x(T^N\omega))z_N .
+\]
+Until $j\le N-\sqrt N$, drop the shear, use the grid and the
+approximate rotation. On the compact part the error in the
+quotient metric is bounded by a constant times
+\[
+           e^{-s_-\sqrt N}+e^{-s_+N}+1/N.
+\]
+Indeed the shear contracts, a lift error grows by at most
+$e^{s_+N}$ under conjugation, and rotation errors commute
+with the diagonal flow. The suffix symbols themselves are not
+used for this prediction.
+
+Fix a finite continuity partition $B$ of the lattice marginal
+and a future block length $r$. Write
+$\mathcal G_j=\sigma(p,y,\omega_1,\ldots,\omega_j)
+=\sigma(p_j,y_j)$, by invertibility. The chain rule gives
+\[
+ \sum_{j=0}^{N-r}\II(\omega_{j+1}^{j+r};C_N\mid\mathcal G_j)
+ \le r\HH(C_N\mid y)=o(N)
+\]
+since each one-symbol information term occurs at most $r$ times.
+Replacing $C_N$ on the left by $B(g_j)$ increases each term
+by at most $\HH(B(g_j)\mid C_N,\mathcal G_j)$. The mean of
+these errors becomes arbitrarily small, first fixing a compact
+set with arbitrarily small exceptional probability, then taking
+$N$ large. This follows by the prediction bound, stationarity,
+null boundaries and the finite alphabet entropy error bound
+$H_2(\delta)+\delta\log|B|$ at error rate $\delta$.
+
+All the replacement terms are equal by stationarity. Thus
+$\II(\omega_1^r;B(g)\mid p,y)=0$. Taking all $r$ and an
+increasing generating sequence of continuity partitions gives
+\[
+ \law(g\mid\omega,y)=\law(g\mid p,y)
+                  =u(x)_*\law(z\mid p,y)
+\]
+by \eqref{inn}. For almost every $(p,y)$ the right side is
+constant for $\kappa_p$-almost every $x$. Differences of such
+$x$ generate a dense subgroup of $E$. Otherwise a nonzero
+linear functional integer-valued on their differences places
+the $x$ in countably many parallel hyperplanes. By continuity
+the conditional lattice laws are $U$-invariant.
+
+We next show the same invariance in the remaining case, when
+the conditional law of $g$ given $(\omega,y,D_0,D_1,\ldots)$
+is nontrivial with positive probability.
+
+
+\section{Simultaneous changes of origin}
+We give details because the pairs used below can be singular.
+Lift $P$ to $\Omega\times Y\times G$ by counting all representatives of
+each lattice. This measure is locally finite by discreteness of
+$\Gamma$ and compactness on bounded charts. Disintegrate over
+$(\omega,y,UG_0)$, where $G_0$ denotes a lift.
+More explicitly, multiply by a positive continuous integrable
+weight, disintegrate, then divide out the weight on each fiber.
+This gives nonzero Radon measures up to scale. Center at the
+chosen lift $G_0$ using $t\mapsto u(t)G_0$ and denote the class
+by $\sigma(\omega,y,g)$.
+
+Right multiplication by any $\gamma\in\Gamma$ and the lifted
+$F$ preserve the counting lift and permute the fibers. Uniqueness
+of disintegration gives equivariance, taking a common conull set
+for the countable family of iterates and right translations.
+Thus the class descends to lattices. Any two good points
+$g,u(t)g$ over the same source and auxiliary state admit representatives on the
+very same coset, yielding simultaneously
+\[
+ \sigma(\omega,y,u(t)g)=(\tau_{-t})_*\sigma(\omega,y,g),
+ \qquad \tau_b(a)=a+b ,
+\]
+as classes. Under a product $a_s k$ the class is pushed forward
+by $e^s O_k$, where $O_k$ is the orthogonal action on $E$.
+
+The class is a function of $p,y,z$ alone. Indeed lift their law
+and disintegrate over the past, $y$ and the left coset. Adjoin the
+independent future given $p$, then send the lift $Z$ to $u(x)Z$.
+This leaves the coset and centered coordinates unchanged since
+$U$ is abelian. It gives the original counting lift, proving
+the assertion by uniqueness. The origin belongs to the support
+almost surely. Use representatives integrating a fixed nonnegative
+compact continuous bump positive near zero to one. With vague
+topology these form a Polish space when requiring zero in the
+support, by the countably many open-ball tests.
+
+
+\section{Matching two times}
+Take $l$ uniform on $1,\ldots,N$. At time $-l$ sample two
+lattices independently given the entire source, auxiliary state there and the common
+future record starting there. By Section 3 their ratio is a
+$V$ displacement, distinct from identity with positive probability.
+Choose it measurably using the first common visit. If its
+parameter norm is too large replace the second sample by the
+first, setting the parameter to zero on that event. To preserve both marginals, use a
+symmetric cutoff in the two samples, possible since reversing
+the pair negates the parameter. Exchangeability then proves the
+marginal assertion. Choose the cutoff to retain positive probability
+of a norm bounded away from zero.
+
+Propagate to time zero. With $x_0$ the original $x$ and
+$r=\exp(-\sum_{j=-l+1}^0s_{\omega_j})$, we have
+\[
+             z'=u(-x_0)v(rw)u(x_0)z .
+\]
+Here $w$ is bounded and its norm is bounded away from zero with
+uniformly positive probability by orthogonality. Now draw a new
+future given the common past, independently of everything else.
+Call its value $x$ and its full sequence $\omega$. For fixed $l$,
+both $(\omega,y,u(x)z)$ and $(\omega,y,u(x)z')$ have law $P$.
+
+Take the first $j$ with $S_j=\sum_{i=1}^j s_{\omega_i}\ge-\log r$.
+Write the forward product $a_{S_j}k$ and $B=r e^{S_j}O_k$.
+The maps $B$ belong to a compact family of invertible similarities.
+The distribution of either endpoint, with its source and class,
+is bounded by a fixed constant times the stationary graph law.
+Indeed at a fixed source each $j$ occurs for at most
+$1+\lceil s_+/s_-\rceil$ choices of $l$, and $j\le Ns_+/s_-+1$.
+Sum the integrals of the nonnegative test evaluated at $F^j$
+against $P$ with these multiplicities and divide by $N$.
+This uses the fixed-$l$ marginal before selecting $j$.
+
+\section{The limiting translation}
+Pull both endpoint classes back by $B$. By equivariance these
+are exactly the two initial classes dilated by $1/r$, so neither
+depends on the new future given the variables before that draw.
+Take a subsequential joint weak limit retaining $p,x_0,w,x,B$,
+the two endpoint systems with their classes, and the two pulled
+classes $M,M'$. Here $r\le e^{-ls_-}$ tends to zero in probability. A fixed positive probability of
+$\|w\|\ge\delta>0$ survives by the closed-set inequality.
+Tightness follows from domination and compactness
+of the similarities, whose normalized action is continuous.
+Domination persists under weak limits by continuous tests. Thus
+each endpoint remains on the true graph, on its good set.
+The conditional law of $x$ given $p,x_0,w,M,M'$ remains
+$\kappa_p$: approximate the kernel applied to any continuous
+test by continuous functions in $L^1$ of the unchanged past
+marginal. This argument does not condition on $B$.
+
+Before forward propagation the relative matrix is
+$u(x-x_0)v(rw)u(x_0-x)$. Its lower block is
+$-r(x-x_0)w(x-x_0)$, its diagonal blocks differ from identity
+by $O(r)$ and its upper block is $O(r)$. Hence the limiting
+endpoints, over exactly the same shifted source and auxiliary state, differ by
+$u(BQ(x))$ where
+\[
+                        Q(x)=-(x-x_0)w(x-x_0).
+\]
+Simultaneous change of origin on the good set, then pulling
+back, yields $M'=(\tau_{-Q(x)})_*M$ projectively for
+$\kappa_p$-almost every probe.
+
+When $w\ne0$, the differences of these $Q(x)$ generate a dense
+additive subgroup of $E$. Otherwise some nonzero linear functional
+would be integer-valued on it by the structure of closed subgroups
+of Euclidean space. Yet every such functional applied to $Q$ is
+nonconstant. On rank-one inputs $t=ab^t$ the quadratic part is
+$-(b^t w a)ab^t$, and the product of the two nonzero scalar
+polynomials after applying the functional cannot vanish identically.
+Countably many level sets then have zero $\kappa_p$ mass.
+
+
+\section{From translations to Haar probability}
+On $w\ne0$, continuity of translations now makes $M$ relatively
+invariant under all translations. Proportionality is closed here
+since the translated Radon measures and $M$ are nonzero. The
+positive proportionality factor is a continuous character, by
+testing against compactly supported functions. Removing its
+exponential density leaves a translation-invariant Radon measure.
+Thus $M$ has density proportional to $\exp(\ell(t))$ for a real
+linear functional $\ell$.
+
+This event has positive probability and is preserved by $B$.
+Endpoint domination therefore gives positive probability of an
+exponential class under $P$ itself. This property is measurable
+by the injective continuous parametrization by slopes after
+normalization. It is invariant, so holds almost surely by
+ergodicity. The slope norm shrinks by $e^{-s_i}$ at each step.
+Stationarity forces slope zero. The counting lift thus has
+Lebesgue conditional classes along $U$, which implies
+$U$-invariance by fiber integration. Descending and conditioning
+on the full source and $y$ gives $U$-invariant lattice laws $\nu_{\omega,y}$
+almost surely, first on a countable dense subgroup and then by
+continuity.
+
+\paragraph{Conclusion in both cases.} For any such probability $\zeta$, $(a_s)_*\zeta\to m_X$ as
+$s\to\infty$. Smooth first along $U$, leaving $\zeta$ unchanged,
+then on the left in a small neighborhood in the opposite block
+parabolic. The product map is a local diffeomorphism, so the
+result is absolutely continuous. Its translates converge to Haar
+by Howe--Moore mixing and $L^1$ approximation. The parabolic
+motions stay uniformly small under forward conjugation. Test
+against compactly supported continuous functions and shrink the
+neighborhood. Compact block rotations preserve this convergence.
+Consequently
+\[
+ \nu_{T^j\omega,y_j}=(A_{\omega_j}\cdots A_{\omega_1})_*\nu_{\omega,y}
+                         \ \longrightarrow\ m_X .
+\]
+The left side has fixed distribution. Hence $\nu_{\omega,y}=m_X$
+almost surely, proving Proposition~\ref{rigid}.\hfill$\square$
+
+
+\section{No loss of mass}\label{escape}
+Let $\Xb$ be the closure of $X$ among closed subgroups of $\R^d$.
+Equip closed subgroups with the Chabauty topology, equivalently
+Hausdorff convergence of their unions with infinity in the one-point
+compactification of $\R^d$. Limits are closed subgroups by passing
+to limits of differences. The space is compact metrizable, and the
+linear action is jointly continuous. The usual lattice space embeds
+with its original topology. In fact, a sequence leaving compact sets
+has a subsequence of shortest vectors tending to zero by Mahler's
+criterion. Their integer multiples give a full line in each limiting
+subgroup after passing to convergent directions. This precludes
+a lattice limit, and convergence in an ordinary lattice chart gives
+closed-set convergence directly.
+
+A boundary subgroup $H$ has nonzero identity component $W$ and
+proper linear span. For the latter, otherwise extend a nonzero
+vector in $W$ to a basis from $H$ and scale that vector in its line
+to give determinant of absolute value strictly between zero and one.
+Approximate the basis by lattice vectors, contradicting integrality.
+Here we use the elementary description of closed additive subgroups
+as a vector space plus a discrete subgroup of its orthogonal
+complement. Indeed remove a maximal vector space, and any sequence
+of remaining nonzero elements tending to zero would give another
+line. The map $H\mapsto W$ is Borel. The incidence condition
+$v\in W$ is closed by testing rational multiples of $v$, and
+compactness of each Grassmannian gives measurability of dimension
+and continuity on each dimension stratum.
+
+
+Fix a continuous nonnegative compactly supported radial bump $\phi$
+equal to one near zero. Give $H$ Haar measure $\eta_H$ normalized
+by $\eta_H(\phi)=1$. This varies vaguely continuously. On a given
+compact set a finite cover by sufficiently small balls uniformly
+bounds mass, since each occupied ball can be translated by a
+subgroup element into the plateau. Any vague subsequential limit
+is normalized, supported on the limit subgroup and translation
+invariant there by approximation of each subgroup element. Use
+uniqueness. Thus
+\[
+ \delta_i(H)=\log\eta_H(\phi\circ A_i)
+\]
+is bounded continuous. On lattices it equals the increment under
+$A_i$ of $\mathcal H(L)=\log\sum_{\ell\in L}\phi(\ell)\ge0$.
+
+\begin{lemma}\label{boundary}
+Assume the conditional law of $x$ given $p$ charges no proper
+affine hyperplane almost surely. If an invariant law on $\Omega\times Y\times\Xb$ as in \eqref{inn} satisfies $\int\delta_i(g)\,dP
+\ge0$, it gives the boundary zero mass.
+\end{lemma}
+\begin{proof}
+The interior and boundary restrictions separately retain \eqref{inn}
+since membership is decided by $z$. The mean increment on the
+interior vanishes by truncating the finite height and using bounded
+convergence on the differences. Suppose the normalized boundary
+restriction exists. Its $W$ almost surely splits into top and bottom
+parts. Indeed, for any subspace, along successive products of the
+$A_i$ the distance to the set of split subspaces tends to zero.
+Use a basis adapted to the projection onto the bottom block.
+The top components of the remaining basis vectors shrink relative
+to the bottom, and block rotations preserve the distance to the
+split set. Stationarity gives the assertion.
+
+Condition on $p,y,z$. If the identity component of $z$ contains
+$(v,w)$ with $v\ne0$, its intersection with the bottom must be
+the entire bottom. Otherwise splitting after applying $u(x)$
+would require $w+xv$ to lie in that proper intersection, imposing
+a forbidden affine equation. Thus either $W$ is a nonzero subspace
+of the bottom or it contains the whole bottom. In both cases the
+Euclidean Jacobian $J_i(W)$ of $A_i:W\to A_iW$ exceeds one
+uniformly, since $W$ is proper.
+
+
+More explicitly $\log J_i(W)$ is $ns_i\dim W/d$ in the first
+case and $ms_i(n-\dim W_{\rm top})/d$ in the second.
+Let $M(H)$ be the integral of $\phi$ against Euclidean volume on
+each coset of $W$, summed over the discrete quotient. It is finite,
+positive and measurable. For small enough $r$ the integral of
+$\phi(\cdot/r)$ against $\eta_H$ is $r^{\dim W}$ times the integral
+of the restricted radial bump on $W$, divided by $M(H)$.
+This also verifies measurability. Change variables on each coset:
+\[
+ \delta_i(H)=\log M(A_iH)-\log M(H)-\log J_i(W).
+\]
+The coboundary is bounded, so its mean vanishes by truncation.
+The boundary thus has strictly negative mean increment, which
+proves the lemma.
+\end{proof}
+This step allows a nontrivial discrete quotient even on the
+boundary. For example in two blocks of size two the direct sum of
+one bottom line and a unimodular lattice in a complementary
+top-bottom coordinate plane is a boundary subgroup. Lower shears
+fix the pure bottom line. There is no reason to infer that a
+nonzero bottom component must always exhaust that block.
+
+
+
+\section{The similarity process}\label{apps}
+We verify the nonconcentration required in Proposition~\ref{rigid}.
+For $\theta_p=\law(x\mid p)$ on the fixed compact attractor,
+\eqref{span} implies there exist $\delta,\epsilon>0$ and a set
+of pasts of positive probability on which
+\[
+   \sup_H \theta_p\{y:\dist(y,H)<\delta\}\le1-\epsilon ,
+\]
+where $H$ ranges over affine hyperplanes. Indeed use compactness
+of the relevant unit normals and offsets and then countable
+choices of the constants. Almost every path returns to these
+pasts infinitely often by ergodicity.
+
+Fix a typical initial past. The return assertion holds for almost
+every conditional continuation. If $\theta_p$ charges a polynomial
+zero set, choose such a nonzero polynomial of least degree. At
+almost every point of the positive-mass part its gradient is nonzero,
+since a nonzero partial derivative has smaller degree. Given the
+first $N$ letters, the conditional mass of this zero set tends
+to one along almost every such continuation by martingale
+convergence. But the law is the image of $\theta_{p_N}$ by a
+similarity of ratio $e^{-S_N}$. Pulling the zero set back inside
+the bounded attractor puts it within $O(e^{-S_N})$ of a hyperplane,
+by Taylor expansion at the realized regular point. This contradicts
+the returns. The polynomial may be chosen after fixing $p$ since
+this martingale argument takes place in its conditional space.
+The diameter hypothesis follows from contraction.
+
+
+Write $Z_j=(A_{\omega_j}u(c_{\omega_j}))\cdots
+(A_{\omega_1}u(c_{\omega_1}))z_0$ and
+$g_j=u(x(T^j\omega))Z_j$. The similarity recursion gives
+\[
+ g_{j+1}=A_{\omega_{j+1}}g_j,\qquad
+ g_j=K_j L(S_j),\qquad K_j=k_{\omega_j}\cdots k_{\omega_1}.
+\]
+Thus $Z_j$ is known through time $j$. For clarity we first
+prove Theorem~\ref{main} for one column of times $t_l$.
+Take real weights bounded by one, reducing complex weights to
+components. Fix a nonnegative Lipschitz function $\eta$ supported
+in $[-\epsilon,\epsilon]$ of integral one, $0<\epsilon<1$.
+
+\subsection*{Encoding physical times}
+For a schedule define the function on the real line
+\[
+      h_N(t)=\sum_{l=1}^N w_l\,\eta(t-t_l).
+\]
+These functions and all translates have common uniform bounds
+and Lipschitz constants by the unit interval condition. Use the
+compact metric space $Y$ of functions with these bounds in the
+topology of uniform convergence on compact intervals. Translation
+$R_s h=h(s+\cdot)$ is a continuous flow. Put
+$y_j=R_{S_j}h_N$. These marks evolve by $R_{s_{\omega_{j+1}}}$,
+which fits the composition hypothesis of Proposition~\ref{rigid}.
+
+To test a martingale at step $j$ replace $w_l$ in this mark by
+$w_l\mathbf1_{\{\tau(t_l-D_l)\le j\}}$. The replacement is
+$\Fil_j$-measurable by stopped measurability and $S_j$ is known.
+Denote the modified mark by $\widehat y_j$. Enlarge the uniform
+bounds defining $Y$ at the outset to include these partial sums.
+For each fixed $B>0$, the marks agree on $[-B,B]$ except at
+at most
+\[
+  (1+2(B+\epsilon)/s_-)\,\#\{l:D_l\le B+\epsilon\}
+\]
+indices. Indeed an omitted visible term has
+$S_j<t_l-D_l$ and $|S_j-t_l|\le B+\epsilon$. Thus the mean
+difference of any continuous test of the marks tends to zero
+by compactness, first taking $N$ large and then $B$ large.
+
+Take $J=\lceil(CN+1)/s_-\rceil+1$. Consider the empirical
+probability on $\Omega\times Y\times\Xb$ of
+$(T^j\omega,y_j,g_j)$ for $0\le j<J$. Every subsequential
+limit is invariant and projects to $\PP$ almost surely. We verify
+\eqref{inn} simultaneously over schedules.
+
+\subsection*{Recovering the kernel and the rotations}
+For a future cylinder test $f$ of range $r$, multiply
+$(f-\EE(f\mid p))(T^j\omega)$ by bounded continuous tests
+of the shifted past, $\widehat y_j$ and $Z_j$. Each weight is
+known through $j$. In each residue class modulo $r+1$ these
+products are bounded martingale differences. Azuma and the menu
+bound give summable probabilities $\exp(-c_\delta N+o(N))$
+of average error above any fixed $\delta>0$. Use countable dense
+test families. Approximate the past conditional mean by continuous
+past cylinders in $L^1$ and apply Birkhoff also to the absolute
+errors. Replace the marks back and use continuity of $x$ and
+the action on $\Xb$. This gives \eqref{inn} for every limit.
+The mean height increment is nonnegative by telescoping from a
+compact set of initial points. Lemma~\ref{boundary} and
+Proposition~\ref{rigid} therefore give conditional Haar given the
+source and the whole mark.
+
+This conclusion persists upon including $K_j$ in the limit.
+Write $\beta=(\omega,y)$ and denote the extra coordinate by $k$.
+It updates by $k\mapsto k_i k$. Smooth by right multiplication by
+an independent small rotation of bounded Haar density. This
+commutes with the dynamics. The smoothed law is bounded by a
+constant times $P_\beta\otimes dk\otimes m_X$. Its conditional
+lattice laws given $(\beta,k)$ are thus absolutely continuous.
+Their forward translates converge to Haar by mixing, as the
+diagonal times grow and rotations range over a compact group.
+By equivariance and stationarity these conditional laws must
+already be Haar. Let the smoothing shrink to identity. Product
+with fixed Haar passes to weak limits. This proves the assertion
+without assuming a subexponential number of rotation products.
+
+\subsection*{Returning to the given times}
+Write $F^\circ=F-m_X(F)$, $F\in C_c(X)$, extended to the
+boundary by the corresponding constant. Integrate the continuous
+test
+\[
+     \int_0^{s_{\omega_1}} y(u)\,
+                  F^\circ(a_u k^{-1}g)\,du .
+\]
+Its limiting mean vanishes by conditional Haar. Concatenating
+the integrals over successive steps and using $J=O(N)$ gives
+\[
+       \frac1N\int_0^{S_J} h_N(t)\,F^\circ(L(t))\,dt\to0 .
+\]
+The right endpoint covers all bumps. At most $O(M)$ terms lose
+mass at zero. The remaining discrepancy from the desired sum is
+at most $\sup_{|u|\le\epsilon,g\in\Xb}|F(a_u g)-F(g)|$.
+Take a countable sequence $\epsilon\downarrow0$. This proves
+the one-column assertion. The true translated marks have the
+exact update law, while their predictable approximations were
+used only inside the martingale tests.
+
+\paragraph{Why delay matters.}
+If a positive fraction of the allowed delays stay bounded along
+a subsequence, a fixed finite collection of predictors and tests
+can defeat the conclusion. At stopping time $j=\tau(t_l-D_l)$
+the point $L(t_l)$ lies on a bounded $U$ patch through the
+known lattice $a_{t_l-S_j}K_j^{-1}Z_j$ for these indices:
+the shear norm is at most $e^{D_l}\sup\|x\|$. For each center
+in $\Xb$ such a compact patch misses an open ball in $X$, since
+it lies in the boundary or is a smooth image of dimension at
+most $mn<d^2-1$. By continuity and compactness finitely many
+nonnegative compact bumps of Haar integral one suffice, some
+bump vanishing on the patch for each center. Select the first
+such bump using the known data. Taking its selection indicator
+as weight, separately for each bump and zero off the bounded
+delays, the sum of discrepancies is minus the bounded-delay
+proportion.
+
+
+\section{Two ends of a hyperbolic toral orbit}\label{toral}
+We use the coding of~\cite{PerRays}. Replace $\gamma$ by $\gamma^2$
+and work on each ergodic component. There are at most two,
+interchanged in the two-component case, and each has positive
+entropy by the power formula and conjugacy. Indeed the fixed
+space of the squared Koopman operator consists of the $1,-1$
+eigenspaces, each of dimension at most one. Odd translates can
+be handled by applying the result also to $v\gamma$.
+
+Choose $h_0>0$ and $G_0\in\SL_2(\R)$ with
+\[
+  \diag(e^{-h_0},e^{h_0})G_0=G_0\gamma^{-2},\qquad
+  F=\diag(e^{-h_0},e^{h_0},1).
+\]
+On the compact torus of lattices
+\[
+   M(v)=\diag(G_0,1)u(-v)\Z^3=u(w)\diag(G_0,1)\Z^3,\quad
+   w=-vG_0^{-1}\pmod{\Z^2 G_0^{-1}},
+\]
+$F$ implements $v\mapsto v\gamma^2$. The period lattice in the
+formula for $w$ is preserved by the action
+$w\mapsto(e^{h_0}w_1,e^{-h_0}w_2)$. Denote the ergodic law on
+this torus by $\lambda_0$. Use $B=a_{h_0}$.
+
+Take a finite partition into sufficiently small cells admitting
+bounded lifts of $w$ with small diameter. For points with equal
+symbols at two consecutive times, their within-cell difference
+propagates by the displayed linear map without a period correction.
+Indeed the sum of the two relevant diameter bounds is less than
+the shortest nonzero period, also for the inverse map. Thus the
+two-sided partition generates. Denote the corresponding names
+read in the $F$ and $F^{-1}$ directions by $\omega^+,\omega^-$
+respectively and their laws by $\PP_+,\PP_-$. We always use the
+same partition in both orientations.
+
+
+Let $x_+$ be the first lifted coordinate of the current cell,
+$x_-$ the second, each on its oriented name. Agreement through
+times $0,\ldots,N$ in that orientation bounds its variation by
+$C e^{-Nh_0}$. These coordinates therefore have continuous versions
+on the compact symbolic supports by uniform extension. On a
+common past the other coordinate agrees exactly. The conditional
+law of the relevant $x_\pm$ given its past is nonatomic. The
+conditional probability of the realized next $N$ symbols is a
+product of successive one-step probabilities, whose negative log
+divided by $N$ tends to the positive entropy by Birkhoff. The
+conditional name has no atoms and is determined by the past
+and the varying coordinate.
+
+For $M$ with law $\lambda_0$, fix $C<\infty$ and at horizon $N$
+allow any integer $j$ with $|j|\le CN$. Record for $0\le k<J$
+\[
+  \omega_k^+=\omega^+(F^{j+k}M),\qquad
+  \omega_k^-=\omega^-(F^{j-k}M),\qquad
+  g_k=B^k F^j M .
+\]
+Here $J=\lceil CN/h_0\rceil+2$, and each $\omega_k^\pm$ is a full name. The two sources advance
+by one shift while the target advances by $B$. On a common conull
+set for all integer $C$, every subsequential empirical limit for
+arbitrary choices of $j$ is invariant and its two individual
+source marginals are $\PP_\pm$. For any fixed bounded measurable
+source test imposed beforehand, two-sided Birkhoff gives the
+required uniformity by differences of partial sums with endpoints
+bounded by $O_C(N+J)$. The joint source law is not specified in advance.
+For shift $h=2j$ the trajectory at $kh_0$ is obtained from $g_k$
+by applying $\diag(G_0^{-1},1)$. For $h=2j+1$ use $v\gamma$
+in place of $v$, enlarging $C$ by a constant if needed.
+
+
+\subsection*{Marks on the toral ray}
+Adjoin to the empirical law a sequence of marks in $[-1,1]$,
+viewed from index $k$ under the bilateral shift, with zeros
+outside the recording interval. Denote the shifted sequence by
+$y_k$. Allow also marks in any fixed compact metric space with
+a fixed dummy. It suffices that, for every fixed window of
+offsets about $k$, the marks in that window be approximable
+in mean by functions of the original symbols on $[j-k,j+k]$.
+Here and below we use bounded metrics on compact mark spaces.
+The approximants must be prescribed before sampling for each
+schedule and shift, with the mean error tending to zero uniformly.
+We will obtain deterministic error bounds.
+
+Write $u_+(r)=u((r,0))$, $u_-(r)=u((0,r))$. The lattice
+\[
+        z_{+,k}=u_+(-x_+(\omega_k^+))g_k
+\]
+is measurable through $j+k$ in the original orientation. Indeed
+$g_k=B^k F^{-k}(F^{j+k}M)$ and $B^k F^{-k}$ centralizes
+$u_+$. Given that past the only variation at $j+k$ is the
+shear by the difference in $x_+$. The analogous statement holds
+at the other end in reverse time since $B^k F^k$ centralizes $u_-$.
+
+Multiply a centered future cylinder of range $r$ at the positive
+end, centered by its conditional mean given the positive past,
+by a bounded past cylinder there, a finite cylinder at the
+negative end, and continuous tests of $z_{+,k}$ and a fixed
+mark window. Use the approximating marks. The opposite cylinder
+uses original indices at most $j-k+O(1)$. For all sufficiently
+large $k$ the weight is thus known through $j+k$, and the product
+is known through $j+k+r$ with conditional mean zero at $j+k$.
+Azuma on residues modulo $r+1$ allows the subexponential menu
+and $O(N)$ possible shifts. Repeat with orientations reversed.
+
+Impose the countable Birkhoff and approximation tests as before
+and replace the marks back. Every joint limit has the property
+that each oriented name given its own past, the entire other
+name, the mark sequence and its own corrected lattice has its
+original past kernel. Only fixed opposite windows were used
+before passing to the limit.
+
+Put $x=(x_+,x_-)$ and $z=u(-x)g$. Given the opposite name
+the partial correction can be replaced by $z$. Iterated
+conditioning on products of the two future tests gives
+\[
+ \law(\omega^+,\omega^-\mid p_+,p_-,y,z)=
+ \PP_+(\cdot\mid p_+)\otimes\PP_-(\cdot\mid p_-).
+\]
+Forgetting $y,z$ preserves this formula. Thus \eqref{inn} holds.
+The product of two diffuse scalar laws charges no nonzero
+polynomial zero set, by successive one-variable conditioning.
+The source oscillation bound holds for the two coordinates,
+and nonergodic joint sources are allowed. The initial lattices
+belong to a common compact torus, so the limiting mean height
+increment is nonnegative. Lemma~\ref{boundary} and
+Proposition~\ref{rigid} yield conditional Haar even given the
+entire mark. The factor $\diag(G_0,1)$ is removed by a fixed
+left translation commuting with $a_t$.
+
+
+\section{Several observations of one orbit}
+Expand each product in Theorem~\ref{main} into centered functions
+and means. For each nonempty subset of centered factors, choose
+the latest time $t_l$ in that subset per row, breaking ties by
+column index. Split by the selected column, using zero weights
+on rows outside each part. The latest times have multiplicity
+at most $rM$ per unit interval even before splitting. Denote the gap to the second latest
+in this subset by $\Delta_l$, infinite for a singleton.
+We may normalize the centered factors to be bounded by one.
+
+\paragraph{Similarity case.}
+Take $D'_l=\min(D_l,\Delta_l/2)$, using $D_l=t_l$ if the
+weights are deterministic. For the new weight multiplying the
+latest factor, evaluate all earlier factors at the trajectory
+given by the partial similarity expansion through
+$j=\tau(t_l-D'_l)$, using zero for the remaining tail.
+The old weight is known by this time because
+$t_l-D'_l\ge\min_i t_{li}-D_l$. The change of parameter in
+$E$ is $O(e^{-S_j})$. Thus at an earlier time $t'$ the resulting
+left shear has norm
+\[
+           O(e^{t'-S_j})=O(e^{-\Delta_l/2}).
+\]
+Its effect is negligible on average by separation and uniform
+continuity on $\Xb$. The one-column assertion now applies
+to the new weights with delays $D'_l$. This proves cancellation
+for each nonempty subset.
+
+\paragraph{Toral case.}
+Bin the latest times as $t_l=kh_0+v_l$ with $0\le v_l<h_0$.
+Split additionally by occurrence number in each bin, bounded
+in terms of $M,h_0$. On a layer keep at each occupied $k$ a
+mark consisting of $v_l$, the deterministic row weight and all
+earlier centered values in the subset. At unused indices put a
+zero weight. These are compact marks. We check the window
+approximation required above.
+
+Knowledge of symbols on $[j-k,j+k]$ determines the lifted
+coordinates at $j$ up to $O(e^{-kh_0})$ by using each orientation.
+Pick one representative for each nonempty word. For an offset
+$|a|\le B_0$ and a row assigned to bin $k+a$, every earlier
+time $t'$ in its subset satisfies
+\[
+        t'\le(k+B_0+1)h_0-\Delta_l .
+\]
+Thus using the representative changes this lattice by a shear
+of norm $O(\exp((B_0+1)h_0-\Delta_l))$ in the conjugated
+coordinates. For fixed $B_0$ the mean error tends to zero
+by separation. A bad row affects at most $2B_0+1$ windows.
+The present mark times the latest centered test, evaluated after
+the residual time $v_l$ and the fixed coordinate correction,
+therefore has limiting mean zero by conditional Haar. Sum over
+the bounded number of layers and multiply by $J/N=O(1)$.
+This proves the toral assertion.
+
+Product tests determine vague convergence and the limiting
+product probability has full mass, proving weak convergence.
+Countable dense tests suffice by uniform approximation. The
+null set may depend on the prescribed menus.
+\hfill$\square$
+
+\paragraph{Choosing a diverging lag.}
+For pairs at $l$ and $l+h$ include all integer candidates
+$0\le h\le CN$ in the martingale estimates. These estimates
+apply before restoring the approximations. The deterministic
+bounds on the resulting errors go to zero along any selection
+$h=h_N\to\infty$. Hence the conclusion holds even if this choice
+uses the sampled point. More generally the same reasoning works
+along selected subsequences of the menu satisfying the separation
+and delay conditions. An unrestricted choice of weights after
+sampling would permit taking signs of a centered test and cannot
+be allowed.
+
+\section{How much auxiliary information is allowed?}
+Proposition~\ref{rigid} admits a sharper version. Remove the
+bound on the number of auxiliary maps and assume only
+\[
+             \liminf_{N\to\infty}\frac1N\HH(y_N\mid p,y)=0 .
+\]
+This entropy is discrete given the conditioning. Enumerate words
+of length $N$ and index each reached point by the first word
+taking $y$ to it. The finite index and the endpoint determine
+one another given $y$, and the index is Borel.
+
+Indeed choose a subsequence on which the ratios are summable.
+After conditioning additionally on the component label, the
+average conditional entropy of the index cannot increase. Hence
+almost every component has vanishing ratios on this subsequence.
+In Section 5 encode the endpoint index instead of the composed
+map and charge $\HH(C_N\mid p,y)$ throughout. The code and
+$(p,y)$ specify $y_N$, so the grid charge is still bounded by
+$\HH(Q_L(z_N)\mid y_N)$. The chain rule there already conditions
+on $(p,y)$ and the prefix. All remaining arguments apply without
+change. The subsequence suffices since the one-block information
+being bounded is independent of $N$.
+
+\paragraph{No positive universal threshold.}
+Take $n=m=1$, independent binary symbols with probability
+$\theta\in(0,1)$ of one, $s_i=\log2$, $c_i=i/2$, $k_i=I$.
+Let $Y=\Xb$, $R_i y=A_i u(c_i)y$. Draw $y$ independently
+with Haar law and put $g=u(x)y$. This law is invariant by
+the recursion and conditional Haar of the updated $y$ given
+the source. It satisfies \eqref{inn} since $z=y$, yet $g$ is
+determined by $(\omega,y)$. The binary future is diffuse.
+The $2^N$ words give distinct endpoints almost surely:
+their matrices are $u(j)a_{N\log2}$ for distinct integers $j$,
+and a fixed nonidentity shear fixes a Haar-null set of lattices
+by countability of $\Gamma$ and the proper centralizer.
+The entropy rate is exactly $H_2(\theta)$, arbitrarily small.
+
+\subsection*{A weaker condition using finite observations}
+Even positive entropy of the exact endpoint can be harmless.
+Let $\mathcal B_b$ be increasing finite Borel partitions
+generating the Borel sets of $Y$. Fix an integer
+$A>2s_+/\alpha$, with $\alpha$ from Section 4, and put $L=AN$.
+Write $V_b=(\mathcal B_b(y_j))_{N\le j\le N+L}$ and
+$W^*=\omega_N^{N+L}$. It suffices that on a common subsequence
+for every fixed $b$,
+\begin{equation}\label{vis}
+           \HH(V_b\mid p,y,W^*)/N\longrightarrow0 .
+\end{equation}
+The previous endpoint condition implies this because $W^*$ and
+$y_N$ determine the observed names. Again take a diagonal
+subsequence with summable ratios for each $b$ and condition
+on ergodic components. The same hypotheses persist.
+
+Only the case of Section 4 needs a new argument. In this case
+\[
+  \lim_{b\to\infty}\limsup_{N\to\infty}
+       L^{-1}\HH(D_N^{N+L}\mid W^*,V_b)=0 .
+\]
+Indeed the backwards expansion there bounds the limsup for
+any fixed $l$ by
+$\HH(D_0\mid\omega_{-l}^l,D_1^l,\mathcal B_b(y))$.
+Take $b$ and then $l$ to infinity. Together with \eqref{vis},
+this gives
+\[
+      \HH(D_N^{N+L}\mid p,y,W^*)=o(N)
+\]
+along the subsequence. Only discrete observations of the
+auxiliary trajectory inside the block are needed.
+
+Draw the Section 4 probes at time $N$, conditional on
+$p_N,y_N,z_N$. Both $p$ and $y$ are determined by $p_N,y_N$
+since the maps are invertible. Let $W$ be the list of probe
+words of length $L+1$. Its conditional law depends only on $p_N$.
+
+Thus, writing $b_0=\binom{q+2}{2}$,
+\[
+ \II(W;z_N\mid p,y)\le \II(W;p_N)
+               \le b_0\II(W^*;p_N)=o(N).
+\]
+The first bound follows by adding $(p,y,p_N)$ to $z_N$ in
+the unconditional information and the second by conditional
+independence. Each probe retains the original joint law including
+the initial $(p,y)$. Consequently the joint entropy of all probe
+records given $(p,y,W)$ is $o(N)$. Grid reconstruction in
+Section 4 with these two charges gives
+$\HH(Q_L(z_N)\mid p,y)=o(N)$. Section 5 now uses only that
+grid, elapsed time and rounded rotation, with no auxiliary
+endpoint in the code. This proves the assertion.
+
+\paragraph{Strict separation.}
+Take independent fair bits and let $Y=\Z_3$ be the compact
+ring of $3$-adic integers with independent Haar initial state.
+Use the homeomorphisms $R_i y=2y+i$. Haar is preserved and
+$y_N=2^Ny+j$ with $j$ uniform on the integers from $0$ to
+$2^N-1$ given $(p,y)$. These are distinct in $\Z_3$, so the
+endpoint entropy is $N\log2$. Yet for the generating partitions
+modulo $3^b$, the entire subsequent observed name follows
+from one residue and $W^*$. Its entropy in \eqref{vis} is at most
+$b\log3$. This example can use the binary similarity source
+above and an independent Haar lattice.
+
+More generally \eqref{vis} holds for any compact isometric
+auxiliary action. Approximate $y_N$ by a fixed finite net.
+Given $W^*$ the approximation stays equally good throughout.
+For partitions with null boundaries under the stationary
+marginal, the mean symbol error is arbitrarily small by
+stationarity. Apply the finite alphabet entropy error bound
+and refine the net. Such generating partitions exist by using
+balls with null spheres.
+
+\subsection*{A quantitative test}
+Without any auxiliary complexity assumption define
+\[
+  \rho=\sup_b\liminf_{N\to\infty}
+        \frac{\HH(V_b\mid p,y,W^*)}{N},\qquad
+  J=\II(\omega_1;g\mid p,y).
+\]
+Under the other hypotheses of Proposition~\ref{rigid},
+\[
+                       J\le b_0\rho .
+\]
+In an ergodic component the branch giving Haar directly has
+$J=0$. In the record branch put
+$e_b=\limsup_N L^{-1}\HH(D_N^{N+L}\mid W^*,V_b)$.
+We proved $e_b\to0$. For fixed $b$ charge the joint probe
+records at most
+\[
+ b_0\big(\HH(V_b\mid p,y,W^*)+AN(e_b+o(1))\big)
+\]
+by the single-probe marginals. Run the grid argument and the
+one-symbol chain rule of Section 5 with this charge. For a fixed
+finite continuity partition of $g$, take the liminf in $N$,
+send the reconstruction failure probability to zero, then exhaust
+the space by compacts. This bounds the information of that
+partition by $b_0(\rho+A e_b)$. Refine the partition and send
+$b$ to infinity.
+
+For the general law, the component label gives no information
+about $\omega_1$ given $(p,y)$ by Section 3 and \eqref{inn}.
+Adding it to $g$ thus bounds $J$ by the component average.
+The average of component values of $\rho$ is at most $\rho$,
+by monotone convergence in $b$, Fatou in $N$ and the decrease
+of conditional entropy upon revealing the label. This proves
+the bound. If $J=0$, invertibility and the chain rule give
+$\II(\omega_1^r;g\mid p,y)=rJ$ for every $r$. Section 5 then
+gives $U$-invariance and Section 9 gives the product law.
+
+In the binary graph example in Section~14 we obtain
+$H_2(\theta)/b_0\le \rho\le H_2(\theta)$. Indeed a Haar lattice
+almost surely has no vertical vector other than zero, by
+countability of integer vectors. A nonidentity lower shear
+preserving a lattice would give such a vector by subtracting
+a lattice vector with nonzero first coordinate from its image.
+Hence $g,y$ recover $x$, so $J=H_2(\theta)$ by binary expansion.
+The upper bound follows from the endpoint charge. Thus no
+fixed positive allowance for $\rho$ suffices universally either.
+
+\section*{Consequences and scope}
+\paragraph{Uniformity on additive cubes.}
+For fixed $F\in C_c(X)$ set $b_j=F(L(j))-m_X(F)$.
+For every fixed order $k\ge1$ the average of
+\[
+        \prod_{\epsilon\in\{0,1\}^k}
+        \mathcal C^{|\epsilon|}b_{j+\epsilon\cdot h}
+\]
+over integer cubes contained in $[0,N)$ tends to zero almost
+surely, where $\mathcal C$ is complex conjugation. This gives
+vanishing interval Gowers norms. Indeed there are
+$\asymp_k N^{k+1}$ cubes, and all but $O_k(N^{k-1/2})$
+increment vectors have subset sums separated by $\sqrt N$,
+by counting finitely many slabs. Normalize their offsets by
+subtracting the minimum, retaining span $D<N$. Apply the
+centered-product argument to the polynomial menu of these offsets
+with horizon $2N$, using $N$ rows and weights $\mathbf1_{j+D<N}$.
+This gives $o(N)$ uniformly per retained vector. The exceptional
+vectors contribute negligibly.
+
+\paragraph{Context.}
+The results concern the indicated block family and toral rays.
+They relate to stationary products in \cite[Section 1.2.1]{PS},
+the low-entropy question in \cite[Remark 1.5]{Shi} and sampling
+in \cite[Problem 1.5]{SoW}. The proof uses the mixing theorem
+of \cite{HM}. The fixed linear horizon and local multiplicity
+bounds are substantive assumptions. There is no claim here of
+external verification or priority.
+
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{6}
+\bibitem{HM} R. Howe and C. Moore. \emph{Asymptotic properties of
+unitary representations}. J. Funct. Anal. 32 (1979), 72--96.
+\bibitem{PS} R. Prohaska and C. Sert.
+\emph{Markov random walks on homogeneous spaces and Diophantine
+approximation on fractals}. \arx{1907.08090}.
+\bibitem{Shi} R. Shi. \emph{Convergence of measures under diagonal
+actions on homogeneous spaces}. \arx{1103.1244}.
+\bibitem{SoW} O. Solan and A. Wieser. \emph{Birkhoff generic
+points on curves in horospheres}. \arx{2301.10671}.
+\bibitem{PerRays} T. Peronvuo. \emph{Pointwise Equidistribution on Single Diagonal Rays and Dependent Stationary Matrix Products}. Preprint, 28 December 2026.
+\bibitem{PerProbes} T. Peronvuo. \emph{Finite Probes for Quadratic Translations: A Sharp Simultaneous Threshold and Weak-Limit Rigidity}. Preprint, 28 December 2026.
+\end{thebibliography}
+\end{document}
